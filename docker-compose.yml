@@ -1,0 +1,46 @@
+services:
+
+  unisystem.avaliacao.ldap:
+    container_name: unisystem_avaliacao_ldap
+    image: osixia/openldap:1.5.0
+    environment:
+      LDAP_ORGANISATION: Unisystem Consultoria
+      LDAP_DOMAIN: unisystem
+      LDAP_ADMIN_PASSWORD: unisystem_avaliacao_pwd
+    ports:
+      - "389:389"
+      - "636:636"
+    restart: unless-stopped
+    networks:
+      - backend
+
+  unisystem.avaliacao.api:
+    container_name: unisystem_avaliacao_api
+    image: ${DOCKER_REGISTRY-}unisystemavaliacaoapi:dev
+    build:
+      context: .
+      dockerfile: Unisystem.Avaliacao.Api/Dockerfile
+    ports:
+      - "5052:8080"
+    networks:
+      - backend
+
+  unisystem.avaliacao.postgresql:
+    container_name: unisystem_avaliacao_postgresql
+    image: postgres:13
+    environment:
+      POSTGRES_DB:       unisystem_avaliacao_db
+      POSTGRES_USER:     unisystem_avaliacao_sa
+      POSTGRES_PASSWORD: unisystem_avaliacao_pwd
+    ports:
+      - "5432:5432"
+    networks:
+      - backend
+
+volumes:
+  ldap-data:
+  ldap-config:
+
+networks:
+  backend:
+    driver: bridge

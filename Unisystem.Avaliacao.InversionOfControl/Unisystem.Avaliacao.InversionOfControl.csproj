@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Unisystem.Avaliacao.Common\Unisystem.Avaliacao.Common.csproj" />
+		<ProjectReference Include="..\Unisystem.Avaliacao.Domain\Unisystem.Avaliacao.Domain.csproj" />
+		<ProjectReference Include="..\Unisystem.Avaliacao.PostgreSql\Unisystem.Avaliacao.PostgreSql.csproj" />
+		<ProjectReference Include="..\Unisystem.Avaliacao.Services\Unisystem.Avaliacao.Services.csproj" />
+		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	
+</Project>
